@@ -1,0 +1,344 @@
+/* Fonts & Colors */
+:root {
+  --bg: #fff8f8;
+  --accent: #ffb6c1;
+  --text: #333;
+  --secondary: #555;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+}
+
+/* Navigation */
+header {
+  background: var(--accent);
+  padding: 1rem;
+}
+header h1 {
+  font-family: 'Great Vibes', cursive;
+  margin: 0;
+}
+/* Welcome Section */
+.welcome-section {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.welcome-section h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #030000;
+  text-shadow: #333;
+}
+
+#spantext{
+    color: #030000;
+}
+/* Hidden Message Container */
+.hidden-message {
+  display: inline-block;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Box around the message */
+.message-box {
+  position: relative;
+  border: 3px solid var(--accent);
+  border-radius: 12px;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+/* The actual paragraph */
+.message-box p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--secondary);
+  opacity: 0; /* hidden initially */
+  transition: opacity 1s ease;
+}
+
+/* Overlay only covers inside the border */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ffb6c1, #ff99aa);
+  color: #fff;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.8s ease, transform 1s ease;
+  z-index: 2;
+  border-radius: 8px;
+}
+
+.overlay span {
+  font-size: 1.3rem;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Reveal states */
+.hidden-message.revealed p {
+  opacity: 1;
+}
+
+.hidden-message.revealed .overlay {
+  opacity: 0;
+  transform: scale(1.1);
+  pointer-events: none;
+}
+
+/* Memories Section */
+.memories-section {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: #fff8f8;  /* soft background for contrast */
+}
+
+.memories-section h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  color: #030000;
+}
+
+/* Grid for the cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 cards per row */
+  gap: 2rem;
+  justify-items: center; /* center cards horizontally */
+  align-items: start;    /* align all cards to top */
+  max-width: 1000px;
+  margin: 0 auto;
+  
+}
+
+
+/* Flip Card Container */
+.flip-card {
+  background-color: transparent;
+  width: 230px;        /* match your image width proportionally */
+  height: 308px;       /* match image height proportionally */
+  perspective: 1000px; /* needed for 3D flip */
+  cursor: pointer;
+ 
+}
+
+/* Inner container for flipping */
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Flip on click will be handled via JS */
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Front & Back sides */
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;  /* ensures back is same height as front */
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+
+  /* OPTIONAL: keep content inside scaling proportional */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Front — the image */
+.flip-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  /* makes image cover the card and stay sharp */
+   image-rendering: auto;
+}
+
+/* Back — the text side */
+.flip-card-back {
+  background-color: #ffebf0;  /* soft back color */
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  transform: rotateY(180deg);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.flip-card-back p {
+  margin: 0;           /* remove extra margin */
+  padding: 1rem;       /* keep padding same as front if needed */
+  font-size: 1rem;     /* consistent text size */
+}
+/* Motivation Section */
+.motivation-section {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.motivation-section h1 {
+  font-family:'Courier New', Courier, monospace;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #030000;
+}
+
+/* Container (same idea as welcome) */
+.hidden-message-mot {
+  display: inline-block;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Box around the message */
+.message-box-mot {
+  position: relative;
+  border: 3px solid var(--accent);
+  border-radius: 12px;
+  padding: 1.5rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Paragraph (hidden initially) */
+.message-box-mot p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--secondary);
+  opacity: 0;
+  transition: opacity 1s ease;
+  margin: 0;
+}
+
+/* Overlay that only covers inside the border */
+.overlay-mot {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ffb6c1, #ff99aa);
+  color: #fff;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.8s ease, transform 1s ease;
+  z-index: 2;
+  border-radius: 8px;
+}
+
+/* Optional: make overlay text dark like your first section */
+#mot-spantext {
+  color: #030000;
+  font-size: 1.1rem;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Reveal states (match welcome-section behavior) */
+.hidden-message-mot.revealed p {
+  opacity: 1;
+}
+
+.hidden-message-mot.revealed .overlay-mot {
+  opacity: 0;
+  transform: scale(1.1);
+  pointer-events: none;
+}
+/* Footer */
+footer {
+  margin-top: 3rem;
+  padding: 1rem;
+  background: var(--accent);
+  font-size: 0.8rem;
+}
+
+
+
+@media screen and (max-width: 600px) {
+  /* Section headers */
+  .welcome-section h1,
+  .motivation-section h1,
+  .memories-section h2 {
+    font-size: 1.5rem;  /* smaller on mobile */
+  }
+
+  /* Hidden messages paragraphs */
+  .message-box p,
+  .message-box-mot p {
+    font-size: 1rem;    /* smaller text for mobile */
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+    gap: 1rem;                             /* smaller gap for mobile */
+  }
+
+  /* Reduce card size for mobile */
+  .flip-card {
+    width: 150px;   /* smaller card */
+    height: 200px;  /* proportional to original */
+  }
+  .flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+
+  /* FIX: prevent size change on flip */
+  display: flex;
+  flex-direction: column;
+}
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;  /* ensures back is same height as front */
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+
+  /* OPTIONAL: keep content inside scaling proportional */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flip-card-back p {
+  margin: 0;           /* remove extra margin */
+  padding: 1rem;       /* keep padding same as front if needed */
+  font-size: 1rem;     /* consistent text size */
+}
+
+}
+
+@media screen and (max-width: 600px) {
+  .overlay span,
+  .overlay-mot span {
+    font-size: 1rem;  /* smaller overlay text */
+  }
+
+  
+}
