@@ -27,3 +27,45 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+document.addEventListener("DOMContentLoaded", () => {
+  const birthdayOverlay = document.getElementById("birthday-reveal");
+  const birthdayContainer = document.querySelector(".hidden-birthday");
+
+  // Function to run confetti bursts
+  function runConfetti() {
+    const duration = 3 * 1000; // 3 seconds total
+    const end = Date.now() + duration;
+
+    (function frame() {
+      // Left side burst
+      confetti({
+        particleCount: 7,
+        angle: 60,
+        spread: 60,
+        origin: { x: 0 }
+      });
+      // Right side burst
+      confetti({
+        particleCount: 7,
+        angle: 120,
+        spread: 60,
+        origin: { x: 1 }
+      });
+      // Center burst
+      confetti({
+        particleCount: 10,
+        spread: 90,
+        origin: { x: 0.5, y: 0.5 }
+      });
+
+      if (Date.now() < end) {
+        requestAnimationFrame(frame);
+      }
+    })();
+  }
+
+  birthdayOverlay.addEventListener("click", () => {
+    birthdayContainer.classList.add("revealed");
+    runConfetti(); // 🎉 trigger celebration
+  });
+});
